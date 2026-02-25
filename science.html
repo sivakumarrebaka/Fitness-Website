@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Science | AURA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .science-hero {
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .science-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .metric-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .metric-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .metric-text.sleep h2 {
+            color: #8A2BE2;
+        }
+
+        /* Purple for sleep */
+        .metric-text.strain h2 {
+            color: #FF4500;
+        }
+
+        /* Orange for strain */
+        .metric-text.recovery h2 {
+            color: var(--accent-color);
+        }
+
+        /* Green for recovery */
+
+        .score-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--card-bg);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            border: 8px solid;
+        }
+
+        .score-circle.sleep {
+            border-color: #8A2BE2;
+        }
+
+        .score-circle.strain {
+            border-color: #FF4500;
+        }
+
+        .score-circle.recovery {
+            border-color: var(--accent-color);
+        }
+
+        .score-value {
+            font-size: 5rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .metric-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .metric-content.reverse .score-container {
+                grid-row: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="scrolled">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">AURA<span class="text-accent">.</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="memberships.html">Memberships</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="science.html" class="active">The Science</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                    <a href="memberships.html" class="btn btn-primary">Join Now</a>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memberships.html">Memberships</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="science.html">The Science</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="memberships.html" class="btn btn-primary mt-8">Join Now</a>
+    </div>
+
+    <main>
+        <section class="science-hero">
+            <div class="container fade-up">
+                <span class="text-accent font-heading mb-2"
+                    style="display:block; letter-spacing: 2px; text-transform: uppercase;">The Insights</span>
+                <h1>Know your body.</h1>
+                <p style="max-width: 600px; margin: 0 auto;">AURA translates your body's data into three core metrics,
+                    giving you a comprehensive understanding of your physiological state.</p>
+            </div>
+        </section>
+
+        <!-- Recovery -->
+        <section class="metric-section">
+            <div class="container">
+                <div class="metric-content">
+                    <div class="metric-text recovery fade-up">
+                        <h2>Recovery</h2>
+                        <p>Recovery is a measure of your body's readiness to take on strain. AURA calculates your
+                            Recovery score (0-100%) every morning by analyzing your resting heart rate, heart rate
+                            variability (HRV), respiratory rate, and sleep quality.</p>
+                        <ul class="features-list" style="list-style: none; margin-top: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-circle"
+                                    style="color: var(--accent-color); font-size: 0.5rem; margin-right: 10px;"></i>
+                                67-100%: Primed to perform</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-circle"
+                                    style="color: #FFD700; font-size: 0.5rem; margin-right: 10px;"></i> 34-66%: Adapting
+                                to strain</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-circle"
+                                    style="color: #FF4500; font-size: 0.5rem; margin-right: 10px;"></i> 0-33%:
+                                Prioritize rest</li>
+                        </ul>
+                    </div>
+                    <div class="score-container fade-up delay-2">
+                        <div class="score-circle recovery">
+                            <div class="score-value">92<span style="font-size: 2rem;">%</span></div>
+                            <div class="score-label">Recovery</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strain -->
+        <section class="metric-section" style="background-color: #111;">
+            <div class="container">
+                <div class="metric-content reverse">
+                    <div class="score-container fade-up delay-2">
+                        <div class="score-circle strain">
+                            <div class="score-value">16.4</div>
+                            <div class="score-label">Strain</div>
+                        </div>
+                    </div>
+                    <div class="metric-text strain fade-up">
+                        <h2>Strain</h2>
+                        <p>Strain measures the cardiovascular exertion experienced by your body over the course of the
+                            day. Scored on a scale of 0 to 21, it accounts for everything from a tough workout, to
+                            everyday stress, to illness.</p>
+                        <p>AURA tracks your strain in real-time, helping you visualize how hard your body is working so
+                            you don't overtrain or undertrain.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sleep -->
+        <section class="metric-section">
+            <div class="container">
+                <div class="metric-content">
+                    <div class="metric-text sleep fade-up">
+                        <h2>Sleep</h2>
+                        <p>AURA tracks your sleep with lab-level accuracy, identifying Slow Wave Sleep (Deep) and REM
+                            sleep—the stages where your body repairs muscles and your brain consolidates memory.</p>
+                        <p>Our Sleep Planner analyzes your recent strain to recommend exactly when you need to go to bed
+                            and wake up to perform at your best.</p>
+                    </div>
+                    <div class="score-container fade-up delay-2">
+                        <div class="score-circle sleep">
+                            <div class="score-value">8<span style="font-size: 2rem;">h</span> 12<span
+                                    style="font-size: 2rem;">m</span></div>
+                            <div class="score-label">Sleep</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <!-- Reuse standard footer -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA Technology Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

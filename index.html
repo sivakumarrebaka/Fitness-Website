@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | The Ultimate Fitness & Recovery Tracker</title>
+    <meta name="description" content="Unlock your full potential with AURA. Advanced 24/7 fitness tracking for sleep, strain, and recovery.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at right center, rgba(0,255,127,0.15) 0%, rgba(13,13,13,1) 60%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 80%;
+            background: url('https://images.unsplash.com/photo-1510007558648-9cd3fbdb0503?auto=format&fit=crop&q=80&w=1200') no-repeat center/cover;
+            border-top-left-radius: 40px;
+            border-bottom-left-radius: 40px;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+        
+        .hero-image::after {
+            content:'';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--bg-color), transparent);
+            border-top-left-radius: 40px;
+            border-bottom-left-radius: 40px;
+        }
+
+        /* Value Section */
+        .value-section {
+            padding: 120px 0;
+            background-color: #111;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(0, 255, 127, 0.3);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Banner Section */
+        .banner {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #111 0%, #000 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .banner-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero-image { opacity: 0.3; width: 100%; border-radius: 0; }
+            .hero-image::after { display: none; }
+            .value-grid { grid-template-columns: 1fr; }
+            .banner-stats { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">AURA<span class="text-accent">.</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="memberships.html">Memberships</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="science.html">The Science</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                    <a href="memberships.html" class="btn btn-primary">Join Now</a>
+                </div>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memberships.html">Memberships</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="science.html">The Science</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="memberships.html" class="btn btn-primary mt-8">Join Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>Unlock Your Full Potential.</h1>
+                <p>The most advanced 24/7 fitness and health wearable. Optimize your sleep, track your strain, and understand your recovery.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="memberships.html" class="btn btn-accent">Shop Memberships</a>
+                    <a href="technology.html" class="btn btn-outline">How it works</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="value-section">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>Wear AURA daily. Improve your health.</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Our members see faster gains, stronger habits, and better outcomes across their fitness goals by understanding the complete picture of their body.</p>
+            </div>
+
+            <div class="value-grid">
+                <div class="value-card fade-up delay-1">
+                    <i class="fas fa-moon value-icon"></i>
+                    <h3>Optimize Sleep</h3>
+                    <p>Track all four sleep stages with lab-level accuracy. Get recommendations on optimal bed and wake times to help your body recover.</p>
+                </div>
+                <div class="value-card fade-up delay-2">
+                    <i class="fas fa-heartbeat value-icon"></i>
+                    <h3>Measure Strain</h3>
+                    <p>Understand how hard your cardiovascular and muscular systems are working every day with a personalized Strain Score.</p>
+                </div>
+                <div class="value-card fade-up delay-3">
+                    <i class="fas fa-battery-full value-icon"></i>
+                    <h3>Maximize Recovery</h3>
+                    <p>Know exactly how your body adapts to training, stress, and lifestyle choices. Know when to push hard and when to rest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Banner -->
+    <section class="banner fade-up">
+        <div class="container">
+            <h2>The AURA Impact</h2>
+            <p>Data-backed results from our community.</p>
+            <div class="banner-stats">
+                <div class="stat-item fade-up delay-1">
+                    <h3>+91</h3>
+                    <p>Minutes active per week</p>
+                </div>
+                <div class="stat-item fade-up delay-2">
+                    <h3>+2.3</h3>
+                    <p>Hours of sleep per week</p>
+                </div>
+                <div class="stat-item fade-up delay-3">
+                    <h3>+10%</h3>
+                    <p>Higher HRV</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">AURA<span class="text-accent">.</span></a>
+                    <p>Advanced health, fitness, & longevity insights to help you perform at your peak, longer.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="memberships.html">AURA Core</a></li>
+                        <li><a href="memberships.html">AURA Peak</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Apparel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Discover</h4>
+                    <ul class="footer-links">
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="science.html">The Science</a></li>
+                        <li><a href="#">The Locker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA Technology Inc. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
