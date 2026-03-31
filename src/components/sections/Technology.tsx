@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Heart, Thermometer, Wind, Bed, Battery, Droplets, Plus } from 'lucide-react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
 import BMICalculator from '@/components/BMICalculator';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -133,6 +135,22 @@ export default function Technology() {
                         />
                     </div>
                 </div>
+
+                {/* CTA Section */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mt-20 pb-20 text-center"
+                >
+                    <h3 className="text-2xl font-bold mb-6">Ready to experience the future?</h3>
+                    <Link 
+                        href="/gear"
+                        className="inline-flex items-center justify-center px-10 py-4 rounded-full font-[family-name:var(--font-heading)] font-semibold text-lg uppercase tracking-wide cursor-pointer transition-all bg-[var(--color-accent)] text-black hover:bg-[var(--color-accent-hover)] hover:shadow-[0_10px_25px_rgba(0,255,127,0.3)]"
+                    >
+                        Shop AURA Gear
+                    </Link>
+                </motion.div>
             </div>
 
             {/* BMI Calculator Toggle */}

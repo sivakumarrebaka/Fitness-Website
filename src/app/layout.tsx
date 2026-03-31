@@ -5,6 +5,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
+import { WishlistProvider } from "@/context/WishlistContext";
+import { CartProvider } from "@/context/CartContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,11 +36,15 @@ export default function RootLayout({
         className={`${inter.variable} ${outfit.variable} antialiased`}
       >
         <AuthProvider>
-          <Suspense fallback={null}>
-            <Header />
-          </Suspense>
-          {children}
-          <Footer />
+          <WishlistProvider>
+            <CartProvider>
+              <Suspense fallback={null}>
+                <Header />
+              </Suspense>
+              {children}
+              <Footer />
+            </CartProvider>
+          </WishlistProvider>
         </AuthProvider>
       </body>
     </html>

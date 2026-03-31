@@ -1,10 +1,12 @@
 "use client"
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, User, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { doc, onSnapshot } from 'firebase/firestore';
 
 interface AuthContextType {
     user: User | null;
+    userData: any | null;
     loading: boolean;
     logout: () => Promise<void>;
 }
@@ -13,14 +15,38 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
+    const [userData, setUserData] = useState<any | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+        const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
-            setLoading(false);
+            
+            if (currentUser) {
+                // Listen to Firestore user document
+                const userDocRef = doc(db, "users", currentUser.uid);
+                const unsubscribeDoc = onSnapshot(userDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        setUserData(docSnap.data());
+                    } else {
+                        setUserData(null);
+                    }
+                    setLoading(false);
+                }, (error) => {
+                    console.error("Firestore data fetch error:", error);
+                    setLoading(false);
+                });
+
+                return () => {
+                    unsubscribeDoc();
+                };
+            } else {
+                setUserData(null);
+                setLoading(false);
+            }
         });
-        return () => unsubscribe();
+
+        return () => unsubscribeAuth();
     }, []);
 
     const logout = async () => {
@@ -32,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, logout }}>
+        <AuthContext.Provider value={{ user, userData, loading, logout }}>
             {children}
         </AuthContext.Provider>
     );

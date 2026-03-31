@@ -2,11 +2,14 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams, useRouter } from 'next/navigation';
-import { ShoppingCart, Menu, X, User as UserIcon, LogOut } from 'lucide-react';
+import { ShoppingCart, Menu, X, User as UserIcon, LogOut, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import AuthModal from './AuthModal';
+import { useWishlist } from '@/context/WishlistContext';
+import { useCart } from '@/context/CartContext';
 import LogoutConfirmModal from './LogoutConfirmModal';
+import CartSidebar from './CartSidebar';
 
 const navItems = [
     { name: 'Home', href: '/' },
@@ -14,6 +17,7 @@ const navItems = [
     { name: 'Technology', href: '/technology' },
     { name: 'The Science', href: '/science' },
     { name: 'Contact', href: '/contact' },
+    { name: 'AURA Gear', href: '/gear' },
 ];
 
 export default function Header() {
@@ -25,6 +29,8 @@ export default function Header() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const { user, logout } = useAuth();
+    const { wishlist } = useWishlist();
+    const { setIsCartOpen, cartCount } = useCart();
 
     useEffect(() => {
         if (searchParams.get('auth') === 'login' && !user) {
@@ -76,8 +82,30 @@ export default function Header() {
                 </nav>
 
                 <div className="hidden lg:flex items-center gap-6">
-                    <button className="text-[var(--color-brand-text-primary)] hover:text-[var(--color-accent)] transition-colors">
+                    <Link 
+                        href="/wishlist" 
+                        className={`relative transition-colors ${pathname === '/wishlist' ? 'text-[var(--color-accent)]' : 'text-white/70 hover:text-[var(--color-accent)]'}`}
+                        title="Wishlist"
+                    >
+                        <Heart size={20} className={wishlist.length > 0 ? 'fill-[var(--color-accent)] text-[var(--color-accent)]' : ''} />
+                        {wishlist.length > 0 && (
+                            <span className="absolute -top-2 -right-2 bg-[var(--color-accent)] text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in duration-300">
+                                {wishlist.length}
+                            </span>
+                        )}
+                    </Link>
+
+                    <button 
+                        onClick={() => setIsCartOpen(true)}
+                        className={`relative transition-colors ${pathname === '/gear' ? 'text-[var(--color-accent)]' : 'text-[var(--color-brand-text-primary)] hover:text-[var(--color-accent)]'}`}
+                        title="Your Bag"
+                    >
                         <ShoppingCart size={20} />
+                        {cartCount > 0 && (
+                            <span className="absolute -top-2 -right-2 bg-white text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in duration-300">
+                                {cartCount}
+                            </span>
+                        )}
                     </button>
 
                     {user ? (
@@ -143,6 +171,14 @@ export default function Header() {
                                     {item.name}
                                 </Link>
                             ))}
+                            <Link
+                                href="/wishlist"
+                                onClick={() => setIsOpen(false)}
+                                className={`font-[family-name:var(--font-heading)] text-3xl font-bold uppercase cursor-pointer flex items-center justify-center gap-3 ${pathname === '/wishlist' ? 'text-[var(--color-accent)]' : ''}`}
+                            >
+                                <Heart className={wishlist.length > 0 ? 'fill-[var(--color-accent)] text-[var(--color-accent)]' : ''} />
+                                Wishlist ({wishlist.length})
+                            </Link>
                         </nav>
 
                         {user ? (
@@ -191,6 +227,7 @@ export default function Header() {
                     setIsLogoutModalOpen(false);
                 }}
             />
+            <CartSidebar />
         </header>
     );
 }

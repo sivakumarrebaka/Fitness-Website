@@ -1,21 +1,28 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getAnalytics, isSupported } from "firebase/analytics";
 
-// TODO: Replace with your Firebase project configuration
 const firebaseConfig = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyAD_qh3RicvbRUdNfdKTnaRoX2sIw3bgS4",
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "my-world-hello.firebaseapp.com",
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "my-world-hello",
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "my-world-hello.firebasestorage.app",
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "36326094539",
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:36326094539:web:a2485e9b98e8c162d78d4e",
-    measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-PSRW2HVQD2"
+  apiKey: "AIzaSyDsR9f0p8pDenYyjsFi1NEBwzoAuwMy_tE",
+  authDomain: "aura-next-a5d76.firebaseapp.com",
+  projectId: "aura-next-a5d76",
+  storageBucket: "aura-next-a5d76.firebasestorage.app",
+  messagingSenderId: "382574439733",
+  appId: "1:382574439733:web:9cb8a70dce86d23671307c",
+  measurementId: "G-16Z8CF0KKY"
 };
 
 // Initialize Firebase
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// Analytics initialization (client-side only)
+if (typeof window !== "undefined") {
+  isSupported().then((supported) => {
+    if (supported) getAnalytics(app);
+  });
+}
 
 export { auth, db };

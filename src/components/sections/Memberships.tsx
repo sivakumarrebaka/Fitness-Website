@@ -1,8 +1,21 @@
 "use client"
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { useRouter } from 'next/navigation';
 
 export default function Memberships() {
+    const { user } = useAuth();
+    const router = useRouter();
+
+    const handleMembershipClick = (plan: string) => {
+        if (!user) {
+            router.push(`/signup?plan=${plan}`);
+        } else {
+            router.push(`/checkout?plan=${plan}`);
+        }
+    };
+
     return (
         <section id="memberships" className="relative pt-[150px] pb-[100px] overflow-hidden">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[60%] bg-[radial-gradient(circle_at_top_center,rgba(0,255,127,0.1)_0%,transparent_60%)] -z-10" />
@@ -32,7 +45,7 @@ export default function Memberships() {
                         AURA Core
                     </div>
                     <div className="font-[family-name:var(--font-heading)] font-bold text-6xl mb-2">
-                        $30<span className="text-lg font-normal text-[var(--color-brand-text-secondary)] font-sans">/month</span>
+                        ₹999<span className="text-lg font-normal text-[var(--color-brand-text-secondary)] font-sans">/- /month</span>
                     </div>
                     <p className="text-[var(--color-brand-text-secondary)] mb-8 h-[50px]">
                         Professional-grade fitness insights at our best price.
@@ -46,7 +59,10 @@ export default function Memberships() {
                         <li className="flex items-center gap-3 text-[var(--color-brand-text-secondary)]"><X className="text-[var(--color-brand-text-secondary)] w-5 h-5 flex-shrink-0" /> Advanced longevity insights</li>
                     </ul>
 
-                    <button className="w-full py-4 rounded-full font-bold uppercase tracking-wide bg-[var(--color-brand-text-primary)] text-black hover:bg-[var(--color-brand-text-secondary)] transition-colors">
+                    <button 
+                        onClick={() => handleMembershipClick('core')}
+                        className="w-full py-4 rounded-full font-bold uppercase tracking-wide bg-[var(--color-brand-text-primary)] text-black hover:bg-[var(--color-brand-text-secondary)] transition-colors"
+                    >
                         Get AURA Core
                     </button>
                 </motion.div>
@@ -66,7 +82,7 @@ export default function Memberships() {
                         AURA Peak
                     </div>
                     <div className="font-[family-name:var(--font-heading)] font-bold text-6xl mb-2">
-                        $45<span className="text-lg font-normal text-[var(--color-brand-text-secondary)] font-sans">/month</span>
+                        ₹1999<span className="text-lg font-normal text-[var(--color-brand-text-secondary)] font-sans">/- /month</span>
                     </div>
                     <p className="text-[var(--color-brand-text-secondary)] mb-8 h-[50px]">
                         Advanced health, fitness, & longevity insights.
@@ -80,7 +96,10 @@ export default function Memberships() {
                         <li className="flex items-center gap-3"><Check className="text-[var(--color-accent)] w-5 h-5 flex-shrink-0" /> Early access to new features</li>
                     </ul>
 
-                    <button className="w-full py-4 rounded-full font-bold uppercase tracking-wide bg-[var(--color-accent)] text-black hover:bg-[var(--color-accent-hover)] transition-all hover:shadow-[0_10px_20px_rgba(0,255,127,0.2)]">
+                    <button 
+                        onClick={() => handleMembershipClick('peak')}
+                        className="w-full py-4 rounded-full font-bold uppercase tracking-wide bg-[var(--color-accent)] text-black hover:bg-[var(--color-accent-hover)] transition-all hover:shadow-[0_10px_20px_rgba(0,255,127,0.2)]"
+                    >
                         Get AURA Peak
                     </button>
                 </motion.div>
